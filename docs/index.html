@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speak Builder Prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="panel panel-left">
+      <header class="panel-header">
+        <h1>Speak Builder</h1>
+        <p>TED Talk / YouTube / Podcast planner</p>
+      </header>
+
+      <section class="card controls">
+        <label>
+          Mode
+          <select id="modeSelect">
+            <option value="ted">TED Talk</option>
+            <option value="youtube">YouTube Explainer</option>
+            <option value="podcast">Podcast Episode</option>
+          </select>
+        </label>
+        <label>
+          Target Length
+          <select id="lengthSelect">
+            <option value="3">3 min</option>
+            <option value="4">4 min</option>
+            <option value="5" selected>5 min</option>
+            <option value="6">6 min</option>
+            <option value="7">7 min</option>
+          </select>
+        </label>
+      </section>
+
+      <nav class="tab-row tab-row-5" id="tabRow">
+        <button class="tab active" data-tab="planner">Planner</button>
+        <button class="tab" data-tab="stems">Stems</button>
+        <button class="tab" data-tab="devices">Devices</button>
+        <button class="tab" data-tab="exemplar">Exemplar</button>
+        <button class="tab" data-tab="checklist">Checklist</button>
+      </nav>
+
+      <section class="card tab-content active" id="tab-planner">
+        <h2>Planner</h2>
+        <ul id="plannerList"></ul>
+      </section>
+
+      <section class="card tab-content" id="tab-stems">
+        <h2>Sentence Stems</h2>
+        <p class="muted">Clever openers to keep writing spoken and engaging.</p>
+        <div id="stemsBox"></div>
+      </section>
+
+      <section class="card tab-content" id="tab-devices">
+        <h2>Speaking Devices</h2>
+        <p class="muted">Use a balanced mix of Pathos, Ethos, and Logos.</p>
+        <div id="devicesBox"></div>
+      </section>
+
+      <section class="card tab-content" id="tab-exemplar">
+        <h2>Exemplar talk</h2>
+        <div class="exemplar-toolbar">
+          <label class="exemplar-level-label">
+            Level
+            <select id="exemplarLevelSelect" aria-label="Exemplar difficulty level">
+              <option value="y9">Year 9 — simpler</option>
+              <option value="y12">Year 12 — stretch</option>
+            </select>
+          </label>
+          <button type="button" class="btn exemplar-collapse-btn" id="exemplarExpandCollapseBtn" aria-expanded="true" aria-controls="exemplarAccordion">
+            Collapse all
+          </button>
+        </div>
+        <p id="exemplarIntro" class="muted exemplar-intro"></p>
+        <div class="exemplar-essay-body">
+          <div id="exemplarAccordion" class="exemplar-accordion"></div>
+        </div>
+      </section>
+
+      <section class="card tab-content" id="tab-checklist">
+        <h2>Final Check</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox"> One clear big idea appears in every section.</label></li>
+          <li><label><input type="checkbox"> At least two concrete examples are included.</label></li>
+          <li><label><input type="checkbox"> Counterpoint or shift in thinking is present.</label></li>
+          <li><label><input type="checkbox"> Call to action is specific and realistic.</label></li>
+          <li><label><input type="checkbox"> Final line is memorable and spoken out loud.</label></li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="panel panel-right">
+      <header class="panel-header right-header">
+        <div>
+          <h2 id="draftTitle">Draft your script</h2>
+          <p id="statusText" class="muted">Ready</p>
+        </div>
+        <div class="right-header-tools">
+          <div class="font-resize" role="group" aria-label="Editor text size">
+            <button type="button" class="font-resize-btn" id="fontSmaller" aria-label="Smaller text">A−</button>
+            <span class="font-resize-label" id="fontSizeLabel">16px</span>
+            <button type="button" class="font-resize-btn" id="fontLarger" aria-label="Larger text">A+</button>
+          </div>
+          <div class="score">
+            <div id="totalWords">0 / 625</div>
+            <small id="timeEstimate">~0.0 min spoken</small>
+          </div>
+        </div>
+      </header>
+
+      <section id="sectionsContainer" class="sections"></section>
+
+      <footer class="footer-bar">
+        <button id="saveDraftBtn" class="btn subtle">Save Draft...</button>
+        <button id="resetBtn" class="btn subtle">Clear Draft</button>
+        <button id="exportBtn" class="btn primary">Export to Word</button>
+      </footer>
+    </main>
+  </div>
+
+  <template id="sectionTemplate">
+    <article class="section-card">
+      <header>
+        <h3></h3>
+        <div class="section-meta"></div>
+      </header>
+      <div class="section-device-row">
+        <small class="section-device-label">Suggested devices</small>
+        <div class="section-device-chips"></div>
+      </div>
+      <p class="muted prompt"></p>
+      <textarea rows="5"></textarea>
+      <div class="section-footer">
+        <small class="section-count">0 words</small>
+        <small class="section-tip"></small>
+      </div>
+    </article>
+  </template>
+
+  <div id="annotTooltip" class="annot-tooltip-global" hidden></div>
+  <script src="./app.js"></script>
+</body>
+</html>
